@@ -31,7 +31,7 @@ export const Header = {
         <nav class="nav-links" id="site-nav">
           ${siteData.navigation.map(itemMarkup).join('')}
         </nav>
-        <a class="btn btn-gold header-join" href="/contact" data-route="/contact">Join Now</a>
+        <a class="btn btn-gold header-join" href="https://clashcasino.us/" target="_blank" rel="noopener noreferrer">Join Now</a>
         <button class="nav-toggle" type="button" aria-label="Menu Toggle" aria-expanded="false" aria-controls="site-nav">
           <span></span>
         </button>

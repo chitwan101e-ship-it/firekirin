@@ -37,7 +37,7 @@ export const BlogPostPage = {
             ${postBodyHtml(post)}
           </div>
           <div class="inline-actions">
-            <a class="btn btn-gold" href="/contact" data-route="/contact">Join Now</a>
+            <a class="btn btn-gold" href="https://clashcasino.us/" target="_blank" rel="noopener noreferrer">Join Now</a>
             <a class="btn btn-ghost" href="/games" data-route="/games">Fire Kirin game list</a>
           </div>
         </article>

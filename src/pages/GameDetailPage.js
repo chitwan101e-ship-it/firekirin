@@ -1,5 +1,6 @@
 import siteData from '../data/site.json';
-import { gameCard, artMarkup, bindReveal } from '../components/gameCard.js';
+import { gameCard, artMarkup, gameHref, bindReveal } from '../components/gameCard.js';
+import { gameDetailCopy } from '../seo/pages.js';
 
 export const GameDetailPage = {
   render(container, gameId) {
@@ -19,7 +20,13 @@ export const GameDetailPage = {
     }
 
     const related = siteData.games.filter((item) => item.category === game.category && item.id !== game.id).slice(0, 3);
-    const back = game.category === 'slot' ? '/slots' : '/fish-games';
+    const copy = gameDetailCopy(game);
+    const pair = copy.related.map((item) => {
+      const href = gameHref(item);
+      return `<a href="${href}" data-route="${href}">${item.title}</a>`;
+    }).join(' and ');
+    const back = copy.listPath;
+    const imageAlt = `${game.title} ${copy.kind} on Fire Kirin`;
     container.innerHTML = `
       <div class="page game-detail">
         <nav class="crumbs" aria-label="Breadcrumb">
@@ -28,25 +35,21 @@ export const GameDetailPage = {
           <span aria-current="page">${game.title}</span>
         </nav>
         <div class="detail-hero">
-          ${artMarkup(game)}
+          ${artMarkup(game, imageAlt)}
           <div>
-            <p class="eyebrow">${game.category === 'slot' ? 'Slot' : 'Fish game'}</p>
+            <p class="eyebrow">${copy.kind === 'slot' ? 'Fire Kirin slot' : 'Fire Kirin fish game'}</p>
             <h1>${game.title}</h1>
             <p class="lede">${game.blurb}</p>
             <div class="inline-actions" style="justify-content:flex-start">
               <a class="btn btn-gold" href="/account" data-route="/account">Play with a free account</a>
-              <a class="btn btn-ghost" href="${back}" data-route="${back}">More like this</a>
+              <a class="btn btn-ghost" href="${back}" data-route="${back}">${copy.listName}</a>
             </div>
           </div>
         </div>
-        ${game.shots?.length ? `<div class="shot-row">${game.shots.map((src) => `<figure class="shot"><img src="${src}" alt="${game.title} gameplay"></figure>`).join('')}</div>` : ''}
+        ${game.shots?.length ? `<div class="shot-row">${game.shots.map((src) => `<figure class="shot"><img src="${src}" alt="${imageAlt}"></figure>`).join('')}</div>` : ''}
         <div class="glass-card" style="padding:24px">
-          <h2 class="section-title" style="text-align:left">At the table</h2>
-          <ul class="feature-list">
-            <li><strong>Short rounds.</strong> Built for sessions you can start from the couch and leave when you want.</li>
-            <li><strong>Lobby neighbors.</strong> Jump to a related ${game.category === 'slot' ? 'slot' : 'fish table'} without going back through the home page.</li>
-            <li><strong>Same account.</strong> Browser, Android, and iOS are meant to share one signup.</li>
-          </ul>
+          <h2 class="section-title" style="text-align:left">On Fire Kirin</h2>
+          <p>${game.title} is a Fire Kirin ${copy.kind}. Try ${pair}, or go back to the <a href="${back}" data-route="${back}">${copy.listName}</a>.</p>
         </div>
         <div>
           <h2 class="section-title" style="text-align:left">Also on this floor</h2>

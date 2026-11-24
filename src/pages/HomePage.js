@@ -16,10 +16,10 @@ export const HomePage = {
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">The Ultimate Fish Games and Slots</p>
-          <h1 class="hero-title"><span>Fire Kirin</span><span>Online Sweepstakes</span></h1>
+          <h1 class="hero-title"><span>Play Fire Kirin</span> <span>Online</span></h1>
           <p class="lede">A lobby built for fish tables, slots, and keno. Same account in the browser or on your phone, with the creature holding the floor.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="/contact" data-route="/contact">Join Now</a>
+            <a class="btn btn-gold" href="https://clashcasino.us/" target="_blank" rel="noopener noreferrer">Join Now</a>
             <a class="btn btn-ghost" href="https://play.firekirin.xyz/web_game/firekirin777_pc/index.html" target="_blank" rel="noopener noreferrer">Play FK</a>
           </div>
           <p class="status-chip"><span class="pulse"></span> Fish tables, slots, and keno in one lobby</p>
@@ -31,7 +31,7 @@ export const HomePage = {
         <div class="wrap">
           <p class="eyebrow">What exactly is Fire Kirin?</p>
           <h2 class="section-title">A sweepstakes lobby with a pulse</h2>
-          <p class="section-copy">Fire Kirin is a sweepstakes gaming floor: fish games up front, slots beside them, and keno when you want a slower read. The point is the same on every title. Keep playing, learn the table, and stay in the action from home.</p>
+          <p class="section-copy">Fire Kirin, also written firekirin, is a sweepstakes lobby at firekirin.games: fish games up front, slots beside them, and keno when you want a slower read. The point is the same on every title. Keep playing, learn the table, and stay in the action from home.</p>
           <div class="pillars">
             <article class="pillar glass-card reveal"><h3>Fish tables</h3><p>Ocean Monster, Arc of Templar, Baby Octopus, Crab King 2, and the namesake Fire Kirin 2.</p></article>
             <article class="pillar glass-card reveal"><h3>Slots</h3><p>4th of July, Aladdin's Lamp, Buffalo 777, Olympus, and a few quieter cabinets.</p></article>
@@ -71,8 +71,8 @@ export const HomePage = {
             <h2 class="section-title">Fire Kirin fish games and slots</h2>
             <p class="section-copy" style="text-align:left;margin-left:0">The floor mixes fast fish tables with slot cabinets: Arc of Templar, Ocean Monster, Baby Octopus, Circus, Crocodile Adventure, Eagle Eyes, Golden Toad, Meteor Shower, Buffalo 777, Fruit Party, Keno Ball, and Happy Farm. Play them in the browser, then keep the session on a phone.</p>
             <div class="inline-actions" style="justify-content:flex-start">
-              <a class="btn btn-gold" href="/fish-games" data-route="/fish-games">Fish games</a>
-              <a class="btn btn-ghost" href="/slots" data-route="/slots">Play slots</a>
+              <a class="btn btn-gold" href="/fish-games" data-route="/fish-games">Fire Kirin fish games</a>
+              <a class="btn btn-ghost" href="/slots" data-route="/slots">Fire Kirin slots</a>
             </div>
           </div>
           <div class="story-photos reveal">
@@ -112,7 +112,7 @@ export const HomePage = {
               <img src="${siteData.assets.iosIcon}" alt="Apple iOS">
               <h3>Apple iOS</h3>
               <p>The iOS path uses the same signup. Open the online lobby first if you want to look around tonight.</p>
-              <div class="inline-actions" style="justify-content:flex-start"><a class="btn btn-ghost" href="/games" data-route="/games">Play online</a></div>
+              <div class="inline-actions" style="justify-content:flex-start"><a class="btn btn-ghost" href="/games" data-route="/games">Fire Kirin game list</a></div>
             </article>
           </div>
         </div>

@@ -3,9 +3,9 @@ export function gameHref(game) {
   return `${root}/${game.id}`;
 }
 
-export function artMarkup(game) {
+export function artMarkup(game, alt = game.title) {
   if (game.image) {
-    return `<div class="art art-photo"><img src="${game.image}" alt="${game.title}"></div>`;
+    return `<div class="art art-photo"><img src="${game.image}" alt="${alt}"></div>`;
   }
   return `<div class="art art-${game.art}" style="--hue:${game.hue}">${artInner(game.art, game.title)}</div>`;
 }

@@ -67,10 +67,10 @@ export const AboutPage = {
             <p class="eyebrow">About Fire Kirin</p>
             <h1>One cannon.<br>One school.<br>The whole room.</h1>
             <p class="lede">A shared fish table. You set the firepower. The room shoots with you.</p>
-            <p class="about-aside">Fire Kirin started in East Asia and caught on across phones and the web. Players share a table and shoot stylized fish, bosses, and sea creatures for points. This lobby is fish tables, slots, and keno, in the browser or on a phone. It is for adults, and the play is entertainment.</p>
+            <p class="about-aside">Fire Kirin started in East Asia and caught on across phones and the web. Players share a table and shoot stylized fish, bosses, and sea creatures for points. This lobby is firekirin.games: fish tables, slots, and keno, in the browser or on a phone. It is for adults, and the play is entertainment.</p>
             <div class="hero-actions">
-              <a class="btn btn-gold" href="/fish-games" data-route="/fish-games">Open the fish tables</a>
-              <a class="btn btn-ghost" href="/slots" data-route="/slots">Hit the slots</a>
+              <a class="btn btn-gold" href="/fish-games" data-route="/fish-games">Fire Kirin fish games</a>
+              <a class="btn btn-ghost" href="/slots" data-route="/slots">Fire Kirin slots</a>
             </div>
             <p class="status-chip"><span class="pulse"></span> 18+ · the splash is yours, the hit is the server's</p>
           </div>

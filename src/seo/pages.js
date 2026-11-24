@@ -3,13 +3,14 @@ import { getPost, posts, postSnapshotHtml } from '../data/posts.js';
 
 export const SITE_URL = 'https://www.firekirin.games';
 
-const HOME_DESCRIPTION = 'Play Fire Kirin games online. Fish tables and slots, including Ocean Monster, Arc of Templar, Baby Octopus, and Buffalo 777, in one sweepstakes lobby.';
+const HOME_DESCRIPTION = 'Play Fire Kirin online at firekirin.games. Fish tables and slots, including Ocean Monster and Buffalo 777, in one sweepstakes lobby.';
 
 const INDEX = 'index, follow, max-image-preview:large';
 
 const pages = {
   '/': {
     crumb: 'Home',
+    heading: 'Play Fire Kirin Online',
     title: 'Play Fire Kirin Online: Fish Games and Slots',
     description: HOME_DESCRIPTION,
     image: siteData.assets.lobby,
@@ -17,6 +18,7 @@ const pages = {
   },
   '/about': {
     crumb: 'About',
+    heading: 'One cannon. One school. The whole room.',
     title: 'About Fire Kirin: Fish Tables, Slots, and Keno',
     description: 'Fire Kirin is a multiplayer arcade fishing game from East Asia. Shared tables, cannons, fish games, slots, and keno on the web and on the phone. 18+.',
     image: siteData.assets.lobby,
@@ -24,6 +26,7 @@ const pages = {
   },
   '/games': {
     crumb: 'Game List',
+    heading: 'Fire Kirin game list',
     title: 'Fire Kirin Game List: Fish Games and Slots',
     description: 'Browse every Fire Kirin fish game and slot, from Ocean Monster and Crab King 2 to Buffalo 777, Olympus, and Caribbean Pirates.',
     image: siteData.assets.lobby,
@@ -31,6 +34,7 @@ const pages = {
   },
   '/fish-games': {
     crumb: 'Fish Games',
+    heading: 'Fire Kirin fish games',
     title: 'Fire Kirin Fish Games',
     description: 'Play Fire Kirin fish games: Ocean Monster, Arc of Templar, Baby Octopus, Crab King 2, Fire Kirin 2, Eagle Eyes, Golden Toad, and Circus.',
     image: siteData.assets.fishBanner,
@@ -38,6 +42,7 @@ const pages = {
   },
   '/slots': {
     crumb: 'Slots',
+    heading: 'Fire Kirin slots',
     title: 'Fire Kirin Slots',
     description: 'Play Fire Kirin slots: 4th of July, Aladdin\'s Lamp, Buffalo 777, Pink Perfume, Olympus, Fantasy Forest, China Town, and Caribbean Pirates.',
     image: siteData.assets.slotBanner,
@@ -187,7 +192,7 @@ function articleSeo(post) {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated || post.date,
           image: absolute(post.image),
           url: `${SITE_URL}${path}`,
           mainEntityOfPage: `${SITE_URL}${path}`,
@@ -320,7 +325,7 @@ export function sitemapXml() {
   const urls = indexablePages().filter((seo) => !seo.robots.includes('noindex')).map((seo) => {
     const loc = `${SITE_URL}${seo.path === '/' ? '/' : seo.path}`;
     const post = seo.path.startsWith('/blog/') ? getPost(seo.path.slice('/blog/'.length)) : null;
-    const lastmod = post?.date || '2026-10-28';
+    const lastmod = post?.updated || post?.date || '2026-11-24';
     return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -335,6 +340,20 @@ export function indexablePages() {
   return [...staticPaths, ...gamePaths, ...postPaths].map((path) => pageSeo(path));
 }
 
+export function pageHeading(path) {
+  return pages[path]?.heading || '';
+}
+
+export function gameDetailCopy(game) {
+  const kind = game.category === 'slot' ? 'slot' : 'fish game';
+  const listName = game.category === 'slot' ? 'Fire Kirin slots' : 'Fire Kirin fish games';
+  const listPath = game.category === 'slot' ? '/slots' : '/fish-games';
+  const related = siteData.games
+    .filter((item) => item.category === game.category && item.id !== game.id)
+    .slice(0, 2);
+  return { kind, listName, listPath, related };
+}
+
 function gameLinks(games) {
   return games.map((game) => {
     const href = game.category === 'slot' ? `/slots/${game.id}` : `/fish-games/${game.id}`;
@@ -344,10 +363,10 @@ function gameLinks(games) {
 
 export function snapshotHtml(seo) {
   if (seo.path === '/') {
-    return `<article><h1>Fire Kirin Online Sweepstakes</h1><p>A lobby built for fish tables, slots, and keno. Same account in the browser or on your phone.</p><p>${escapeHtml(seo.description)}</p><ul>${gameLinks(siteData.games)}</ul></article>`;
+    return `<article><h1>${escapeHtml(pageHeading('/'))}</h1><p>A lobby built for fish tables, slots, and keno. Same account in the browser or on your phone.</p><p>Fire Kirin, also written firekirin, is a sweepstakes lobby at firekirin.games: fish games up front, slots beside them, and keno when you want a slower read.</p><p><a href="/fish-games">Fire Kirin fish games</a> <a href="/slots">Fire Kirin slots</a> <a href="/games">Fire Kirin game list</a></p><ul>${gameLinks(siteData.games)}</ul></article>`;
   }
   if (seo.path === '/about') {
-    return `<article><h1>One cannon. One school. The whole room.</h1><p>A shared fish table. You set the firepower. The room shoots with you.</p><p>Fire Kirin started in East Asia and caught on across phones and the web. Players share a table and shoot stylized fish, bosses, and sea creatures for points. This lobby is fish games, slots, and keno, in the browser or on a phone. It is for adults, and the play is entertainment.</p><h2>Same loop. New skin.</h2><p>Fire Kirin ships as a phone app, a web lobby, and a module for arcade cabinets. Open the <a href="/fish-games">fish games</a>, the <a href="/slots">slots</a>, or the <a href="/blog/how-to-download-fire-kirin-android-iphone">Android and iPhone guide</a>. Operators use the <a href="/vendor">vendor desk</a>.</p></article>`;
+    return `<article><h1>${escapeHtml(pageHeading('/about'))}</h1><p>A shared fish table. You set the firepower. The room shoots with you.</p><p>Fire Kirin started in East Asia and caught on across phones and the web. Players share a table and shoot stylized fish, bosses, and sea creatures for points. This lobby is firekirin.games: fish tables, slots, and keno, in the browser or on a phone. It is for adults, and the play is entertainment.</p><h2>Same loop. New skin.</h2><p>Fire Kirin ships as a phone app, a web lobby, and a module for arcade cabinets. Open the <a href="/fish-games">Fire Kirin fish games</a>, the <a href="/slots">Fire Kirin slots</a>, or the <a href="/blog/how-to-download-fire-kirin-android-iphone">Android and iPhone guide</a>. Operators use the <a href="/vendor">vendor desk</a>.</p></article>`;
   }
   if (seo.path === '/contact') {
     return `<article><h1>Talk to the desk</h1><p>${escapeHtml(seo.description)}</p><p><a href="https://www.facebook.com/share/1KJhLtD1S6/">Facebook</a> <a href="/vendor">Become a vendor</a></p></article>`;
@@ -372,7 +391,12 @@ export function snapshotHtml(seo) {
     const sectionPath = game.category === 'slot' ? '/slots' : '/fish-games';
     const section = game.category === 'slot' ? 'Slots' : 'Fish Games';
     const related = siteData.games.filter((item) => item.category === game.category && item.id !== game.id).slice(0, 3);
-    return `<article><nav><a href="/">Home</a> <a href="${sectionPath}">${section}</a></nav><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.blurb)}</p><p><a href="${sectionPath}">More ${section.toLowerCase()}</a></p><ul>${gameLinks(related)}</ul></article>`;
+    const copy = gameDetailCopy(game);
+    const pair = copy.related.map((item) => {
+      const href = item.category === 'slot' ? `/slots/${item.id}` : `/fish-games/${item.id}`;
+      return `<a href="${href}">${escapeHtml(item.title)}</a>`;
+    }).join(' and ');
+    return `<article><nav><a href="/">Home</a> <a href="${sectionPath}">${section}</a></nav><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.blurb)}</p><p>${escapeHtml(game.title)} is a Fire Kirin ${copy.kind}. Try ${pair}, or go back to the <a href="${copy.listPath}">${copy.listName}</a>.</p><ul>${gameLinks(related)}</ul></article>`;
   }
   const games = seo.path === '/slots'
     ? siteData.games.filter((item) => item.category === 'slot')
@@ -382,7 +406,8 @@ export function snapshotHtml(seo) {
         ? siteData.games
         : [];
   const links = gameLinks(games);
-  return `<article><h1>${escapeHtml(pages[seo.path]?.crumb || seo.title.replace(/ \| Fire Kirin$/, ''))}</h1><p>${escapeHtml(seo.description)}</p>${links ? `<ul>${links}</ul>` : ''}</article>`;
+  const heading = pageHeading(seo.path) || pages[seo.path]?.crumb || seo.title.replace(/ \| Fire Kirin$/, '');
+  return `<article><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(seo.description)}</p>${links ? `<ul>${links}</ul>` : ''}</article>`;
 }
 
 function escapeHtml(value) {

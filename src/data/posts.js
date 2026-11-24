@@ -116,6 +116,7 @@ export const posts = [
     title: 'How to Download Fire Kirin on Android and iPhone (2026 Guide)',
     description: 'Install Fire Kirin on Android and iPhone in 2026, or skip the file and play the fish games and slots in the browser.',
     date: '2026-10-26',
+    updated: '2026-11-24',
     image: '/media/fire-kirin-app.jpg',
     imageAlt: 'Fire Kirin game on a phone',
     kicker: 'Fire Kirin download',
@@ -123,7 +124,7 @@ export const posts = [
     sections: [
       {
         paragraphs: [
-          'A Fire Kirin download in 2026 is a choice between the phone app and the web lobby. Google Play and the App Store do not list this sweepstakes fish game, so the app comes from the Fire Kirin install page. If you would rather skip the file, the games already run in the browser. Fish tables such as [Ocean Monster](/fish-games/ocean-monster) and slots such as [Buffalo 777](/slots/buffalo-777) are on the same floor either way. The [game list](/games) is the catalog, and the [games guide](/blog/fire-kirin-games-guide) covers how a round is organized.',
+          'A Fire Kirin download in 2026 is a choice between the phone app and the web lobby. Google Play and the App Store do not list this sweepstakes fish game, so the app comes from the Fire Kirin install page. If you would rather skip the file, the games already run in the browser. Fish tables such as [Ocean Monster](/fish-games/ocean-monster) and slots such as [Buffalo 777](/slots/buffalo-777) are on the same floor either way. The [Fire Kirin game list](/games) is the catalog, and the [games guide](/blog/fire-kirin-games-guide) covers how a round is organized.',
           'Use the [Fire Kirin install page](https://start.firekirin.xyz:8580/) for Android and iPhone. Use the [Fire Kirin web lobby](http://play.firekirin.in/web_mobile/firekirin/) when you want to play with no download. Open those addresses yourself. A file forwarded in a chat is not the same install.',
         ],
       },
@@ -199,7 +200,7 @@ export const posts = [
       {
         heading: 'Which path to use',
         paragraphs: [
-          'The web lobby is the fastest open. The install page is the phone app, for Android and for iPhone. Both reach the same fish games and [slots](/slots).',
+          'The web lobby is the fastest open. The install page is the phone app, for Android and for iPhone. Both reach the same [Fire Kirin fish games](/fish-games) and [Fire Kirin slots](/slots).',
         ],
         table: {
           caption: 'Fire Kirin on a phone, a tablet, or in the browser.',
@@ -253,6 +254,7 @@ export const posts = [
     title: 'Fire Kirin Games: Features, Top Tables, and How to Play',
     description: 'A 2026 guide to Fire Kirin games: fish tables like Ocean Monster and Crab King 2, slots such as Buffalo 777, and how a Fire Kirin game round is laid out.',
     date: '2026-09-26',
+    updated: '2026-11-24',
     image: '/media/Play-Fire-Kirin-Fish-Games.jpg',
     imageAlt: 'Fire Kirin fish games artwork',
     kicker: 'Fire Kirin games',
@@ -273,20 +275,20 @@ export const posts = [
           'Art-heavy cabinets, from Ocean Monster to Buffalo 777, instead of a single repeated table.',
         ],
         paragraphs: [
-          'Graphics are part of the appeal: gold scales, reef color, and cabinet art you can recognize from the card. Controls stay simple. On a fish table you aim and fire. On a slot you spin and read the symbols. Nothing in that loop requires a separate launcher just to look around the [game list](/games).',
+          'Graphics are part of the appeal: gold scales, reef color, and cabinet art you can recognize from the card. Controls stay simple. On a fish table you aim and fire. On a slot you spin and read the symbols. Nothing in that loop requires a separate launcher just to look around the [Fire Kirin game list](/games).',
         ],
       },
       {
         heading: 'Top Fire Kirin fish games',
         paragraphs: [
           '[Ocean Monster](/fish-games/ocean-monster) is the deep-water table. Rare creatures break the surface and the screen gets loud. It is a good first Fire Kirin game if you want the classic fish-shooter feel.',
-          '[Crab King 2](/fish-games/crab-king-2) is the louder sequel: armored bosses and claw strikes. Spend your attention on the boss instead of emptying the cannon on every small fish. [Fire Kirin 2](/fish-games/fire-kirin-2) is the namesake table, with gold scales and the biggest silhouettes in the lobby. [Arc of Templar](/fish-games/arc-of-templar), [Baby Octopus](/fish-games/baby-octopus), and [Eagle Eyes](/fish-games/eagle-eyes) cover the rest of the opening row, from relic bonuses to fast lock-ons.',
+          '[Crab King 2](/fish-games/crab-king-2) is the louder sequel: armored bosses and claw strikes. Spend your attention on the boss instead of emptying the cannon on every small fish. [Fire Kirin 2](/fish-games/fire-kirin-2) is the namesake table, with gold scales and the biggest silhouettes in the lobby. [Arc of Templar](/fish-games/arc-of-templar), [Baby Octopus](/fish-games/baby-octopus), and [Eagle Eyes](/fish-games/eagle-eyes) cover the rest of the opening row, from relic bonuses to fast lock-ons. The full row is on the [Fire Kirin fish games](/fish-games) page.',
         ],
       },
       {
         heading: 'Fire Kirin slots worth a session',
         paragraphs: [
-          'Slots are the change of pace. [Buffalo 777](/slots/buffalo-777) is prairie dust and classic 7s. [4th of July](/slots/4th-of-july) is a short-session cabinet. [Aladdin\'s Lamp](/slots/aladdins-lamp) leans on lamp scatters and a longer wish round. Olympus, Fantasy Forest, China Town, and Caribbean Pirates round out the [slots page](/slots).',
+          'Slots are the change of pace. [Buffalo 777](/slots/buffalo-777) is prairie dust and classic 7s. [4th of July](/slots/4th-of-july) is a short-session cabinet. [Aladdin\'s Lamp](/slots/aladdins-lamp) leans on lamp scatters and a longer wish round. Olympus, Fantasy Forest, China Town, and Caribbean Pirates round out the [Fire Kirin slots](/slots).',
           'Use a slot between fish sessions when the reef gets busy. The Fire Kirin game does not ask you to stay on one format. The lobby is the point.',
         ],
       },
