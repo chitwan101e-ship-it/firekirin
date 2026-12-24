@@ -2060,10 +2060,10 @@ a.social-card {
 }
 
 .connect-title {
-  margin: 0;
+  margin: 0 0 16px;
   font-family: "Russo One", sans-serif;
-  font-size: 1.85rem;
-  line-height: 1.05;
+  font-size: 1.35rem;
+  line-height: 1.2;
   letter-spacing: 0.01em;
   color: #f6f1e4;
 }
@@ -2084,8 +2084,8 @@ a.social-card {
   gap: 8px;
   border: 0;
   border-radius: 12px;
-  background: #1877f2;
-  color: white;
+  background: linear-gradient(180deg, #ffb703, #f77f00);
+  color: #1a1203;
   font-weight: 700;
   cursor: pointer;
 }
@@ -2094,7 +2094,7 @@ a.social-card {
 
 @media (max-width: 640px) {
   .connect-card { left: 12px; bottom: 12px; }
-  .connect-title { font-size: 1.55rem; }
+  .connect-title { font-size: 1.2rem; }
 }
 
 body.trivia-open { overflow: hidden; }
